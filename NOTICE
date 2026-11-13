@@ -1,37 +1,40 @@
 vsnvr-models
 Model files redistributed by Virtual Shield Systems for VS-NVR.
 
-Virtual Shield Systems did not create or train these models. Each was published
-by its authors under the Apache License, Version 2.0 (see LICENSE), and is
-redistributed here under that license. The authors' copyrights are retained.
+Each model was published by its authors under the Apache License, Version 2.0
+(see LICENSE), and is redistributed here under that license. The authors'
+copyrights are retained.
 
-Changes (Apache-2.0 section 4(b)): files marked "converted" below were changed
-by Virtual Shield Systems from the published checkpoint, as described for each.
-Files marked "unmodified" are byte-identical to the upstream file.
+Changes (Apache-2.0 section 4(b)): files marked "converted" or "fine-tuned"
+below were changed by Virtual Shield Systems from the published model, as
+described for each. Files marked "unmodified" are byte-identical to the
+upstream file.
 
 Release aidetect-models-v1
 ==========================
 
-rtdetr-v2-r18-coco-6436e6ac.onnx  (converted)
-  Model:    RT-DETRv2-S. Code: https://github.com/lyuwenyu/RT-DETR
-  Upstream: https://huggingface.co/PekingU/rtdetr_v2_r18vd
-            revision 5650961749fa93567c0d46fc7f43ea4f9e914107
+rtdetr-r18-o365-a8b2b37f.onnx  (converted)
+  Model:    RT-DETR-R18 object detector. Code: https://github.com/lyuwenyu/RT-DETR
+  Upstream: https://huggingface.co/PekingU/rtdetr_r18vd_coco_o365
+            revision 386c43855d01bcd966e548f3296fbd2cd2a2a40b
   License:  Apache-2.0
-  Changes:  exported from PyTorch to ONNX (opset 17, 640x640, FP32); the box
+  Changes:  exported from PyTorch to ONNX (opset 16, 640x640, FP32); the box
             output is scaled to pixels and a sigmoid applied to the class
             logits, and both are concatenated into one [1, 300, 84] tensor.
-  Data:     trained on COCO 2017 only (https://cocodataset.org; annotations
-            CC BY 4.0, images subject to their Flickr terms), from a
-            ResNet18-vd backbone pretrained by PaddleClas on ImageNet-1k
-            (https://www.image-net.org).
+  Data:     pretrained on Objects365 (https://www.objects365.org; annotations
+            (c) Objects365 Consortium under CC BY 4.0, images subject to the
+            Flickr Terms of Use), then fine-tuned on COCO 2017
+            (https://cocodataset.org; annotations CC BY 4.0, images subject to
+            their Flickr terms).
 
 plate-rtdetr-v2-r18-50f9bf9d.onnx  (unmodified)
   Model:    RT-DETRv2-R18 license-plate detector
   Upstream: https://huggingface.co/Topurrra/rtdetr-license-plate-detection-onnx
             revision aecb24a78e31cea03f59b83156d55dde84f20d94, file plate_rtdetr.onnx
   License:  Apache-2.0
-  Data:     fine-tuned from PekingU/rtdetr_v2_r18vd (COCO, as above) on the
-            Open Images V7 "Vehicle registration plate" class
+  Data:     fine-tuned from PekingU/rtdetr_v2_r18vd (Apache-2.0, trained on
+            COCO 2017 from an ImageNet-1k pretrained backbone) on the Open
+            Images V7 "Vehicle registration plate" class
             (https://storage.googleapis.com/openimages/web/index.html):
             annotations by Google LLC under CC BY 4.0; images listed as
             CC BY 2.0 by their Flickr authors, which Google advises verifying
@@ -54,16 +57,36 @@ siglip2-b16-224-tokenizer-c58ce867.json         (converted)
             lowercasing, padding and truncation to 64 tokens added.
   Data:     trained by Google on the WebLI dataset, which is not public.
 
-rtdetr-r18-o365-a8b2b37f.onnx  (converted; superseded)
-  Model:    RT-DETR-R18. Code: https://github.com/lyuwenyu/RT-DETR
-  Upstream: https://huggingface.co/PekingU/rtdetr_r18vd_coco_o365
-            revision 386c43855d01bcd966e548f3296fbd2cd2a2a40b
-  License:  Apache-2.0 (code and published weights)
-  Changes:  exported to ONNX (opset 16, 640x640, FP32) with the same merged
-            [1, 300, 84] output as rtdetr-v2-r18-coco above.
-  Data:     pretrained on Objects365, then fine-tuned on COCO 2017. The
-            Objects365 publisher makes that dataset available for academic
-            purposes only (https://www.objects365.org/download.html), so this
-            file should not be assumed to be cleared for commercial use.
-            VS-NVR no longer ships it; it stays only so that older VS-NVR
-            source revisions, which pin it by hash, can still be built.
+Release aidetect-models-v2
+==========================
+
+blazeface-full-range-b83612da.onnx  (converted)
+  Model:    BlazeFace full-range face detector, Google (MediaPipe,
+            https://github.com/google-ai-edge/mediapipe)
+  Upstream: https://storage.googleapis.com/mediapipe-assets/face_detection_full_range.tflite
+            sha256 3698b18f063835bc609069ef052228fbe86d9c9a6dc8dcb7c7c2d69aed2b181b
+  License:  Apache-2.0
+  Changes:  converted from TFLite to ONNX (opset 17) with tf2onnx 1.17.0;
+            weights unchanged.
+  Data:     trained by Google on images from a mobile AR app, per its model
+            card.
+
+auraface-v1-mevid-ft-6fe612fb.onnx  (fine-tuned)
+  Model:    AuraFace v1 face embedder, fal
+  Upstream: https://huggingface.co/fal/AuraFace-v1
+            revision af6d057c9b0ec4071d4c49c80e3539258798b609, file glintr100.onnx
+            sha256 a7933ea5330113b01c9b60351d8f4c33003f145d8470ac5f0e52ee2effe25c60
+  License:  Apache-2.0
+  Changes:  weights fine-tuned by Virtual Shield Systems on the MEVID train
+            split, then exported to ONNX (opset 17, dynamic batch, input
+            `data` [n,3,112,112], output `emb` [n,512]).
+  Data:     fal states it trained AuraFace on commercially and publicly
+            available data sources. The fine-tuning used the MEVID train split:
+            "Multiview Extended Video with Activities" (MEVA) dataset by
+            Kitware Inc. and the Intelligence Advanced Research Projects
+            Activity (IARPA), https://mevadata.org, and the "Multi-view
+            Extended Videos with Identities" (MEVID) annotations by Kitware
+            Inc., https://github.com/Kitware/MEVID, both licensed under the
+            Creative Commons Attribution 4.0 International License
+            (https://creativecommons.org/licenses/by/4.0/). No MEVA or MEVID
+            images are included here.
