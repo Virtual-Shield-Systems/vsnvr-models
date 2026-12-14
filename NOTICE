@@ -90,3 +90,20 @@ auraface-v1-mevid-ft-6fe612fb.onnx  (fine-tuned)
             Creative Commons Attribution 4.0 International License
             (https://creativecommons.org/licenses/by/4.0/). No MEVA or MEVID
             images are included here.
+
+Release aidetect-models-v3
+==========================
+
+rtdetr-r18-o365-640x384-0d694e3d.onnx     (converted)
+rtdetr-r18-o365-640x384-b2-90dd81d3.onnx  (converted)
+  Model:    RT-DETR-R18 object detector. Code: https://github.com/lyuwenyu/RT-DETR
+  Upstream: https://huggingface.co/PekingU/rtdetr_r18vd_coco_o365
+            revision 386c43855d01bcd966e548f3296fbd2cd2a2a40b
+  License:  Apache-2.0
+  Changes:  exported from PyTorch to ONNX (opset 16, 640x384, FP32, batch 1
+            and batch 2); the box output is scaled to pixels and a sigmoid
+            applied to the class logits, and both are concatenated into one
+            [n, 300, 84] tensor. ONNX Runtime's basic graph optimisation was
+            then applied and each MatMul and Gemm given its own copy of its
+            weights; the output is unchanged by that step.
+  Data:     as rtdetr-r18-o365-a8b2b37f.onnx above.
